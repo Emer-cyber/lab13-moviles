@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.lab13_moviles.ui.screens.Exercise1Screen
 import com.example.lab13_moviles.ui.screens.Exercise2Screen
+import com.example.lab13_moviles.ui.screens.Exercise3Screen
 import com.example.lab13_moviles.ui.theme.Lab13movilesTheme
 
 class MainActivity : ComponentActivity() {
@@ -29,8 +30,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Lab13movilesTheme {
-                var selectedTab by rememberSaveable { mutableIntStateOf(1) }
-                val tabs = listOf("Ejercicio 1", "Ejercicio 2")
+                var selectedTab by rememberSaveable { mutableIntStateOf(2) }
+                val tabs = listOf("Ej. 1", "Ej. 2", "Ej. 3")
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
@@ -54,6 +55,7 @@ class MainActivity : ComponentActivity() {
                     when (selectedTab) {
                         0 -> Exercise1Screen(modifier = Modifier.padding(innerPadding))
                         1 -> Exercise2Screen(modifier = Modifier.padding(innerPadding))
+                        2 -> Exercise3Screen(modifier = Modifier.padding(innerPadding))
                     }
                 }
             }
