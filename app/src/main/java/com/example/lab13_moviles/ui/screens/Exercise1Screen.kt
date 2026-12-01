@@ -348,61 +348,6 @@ fun Exercise1Screen(
                 }
             }
         }
-
-        // Sección de Respuestas a la Pregunta de la Rúbrica
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
-            ),
-            shape = RoundedCornerShape(16.dp)
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Surface(
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = "i",
-                                color = MaterialTheme.colorScheme.onPrimary,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 14.sp
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Pregunta de Evaluación (Laboratorio):",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = "¿Qué ventaja observas al utilizar AnimatedVisibility en lugar de simplemente cambiar la visibilidad del elemento? ¿Cómo afecta el flujo de la interfaz?",
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = "• Continuidad Visual y UX: Elimina cortes bruscos ('layout jumps') al insertar o remover elementos del árbol gráfico, guiando la atención del usuario de manera fluida.\n" +
-                           "• Coordinación de Layout Automática: AnimatedVisibility mide y anima dinámicamente el espacio ocupado (expand/shrink), evitando que los demás elementos colapsen o salten repentinamente.\n" +
-                           "• Ciclo de Vida Controlado: Mantiene temporalmente el composable en el composition tree durante la fase de salida (exit) hasta que la animación concluye, garantizando una liberación de recursos ordenada.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f),
-                    lineHeight = 18.sp
-                )
-            }
-        }
     }
 }
 
