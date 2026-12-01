@@ -18,10 +18,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
 import com.example.lab13_moviles.ui.screens.Exercise1Screen
 import com.example.lab13_moviles.ui.screens.Exercise2Screen
 import com.example.lab13_moviles.ui.screens.Exercise3Screen
 import com.example.lab13_moviles.ui.screens.Exercise4Screen
+import com.example.lab13_moviles.ui.screens.ExerciseFinalGameScreen
 import com.example.lab13_moviles.ui.theme.Lab13movilesTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,8 +33,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Lab13movilesTheme {
-                var selectedTab by rememberSaveable { mutableIntStateOf(3) }
-                val tabs = listOf("Ej. 1", "Ej. 2", "Ej. 3", "Ej. 4")
+                var selectedTab by rememberSaveable { mutableIntStateOf(4) }
+                val tabs = listOf("Ej 1", "Ej 2", "Ej 3", "Ej 4", "Final")
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
@@ -46,7 +48,7 @@ class MainActivity : ComponentActivity() {
                                     Tab(
                                         selected = selectedTab == index,
                                         onClick = { selectedTab = index },
-                                        text = { Text(title) }
+                                        text = { Text(title, fontSize = 13.sp, maxLines = 1) }
                                     )
                                 }
                             }
@@ -58,6 +60,7 @@ class MainActivity : ComponentActivity() {
                         1 -> Exercise2Screen(modifier = Modifier.padding(innerPadding))
                         2 -> Exercise3Screen(modifier = Modifier.padding(innerPadding))
                         3 -> Exercise4Screen(modifier = Modifier.padding(innerPadding))
+                        4 -> ExerciseFinalGameScreen(modifier = Modifier.padding(innerPadding))
                     }
                 }
             }
